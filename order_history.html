@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Order History | DijiKala{% endblock %}
+
+{% block content %}
+<h2>📜 Order History</h2>
+{% if orders %}
+    {% for order in orders %}
+        <div class="card" style="margin-bottom: 20px;">
+            <p><strong>Order #{{ order.id }}</strong> – {{ order.date_ordered|date:"M d, Y H:i" }}</p>
+            <p>Total: ${{ order.total_amount }}</p>
+            <ul>
+                {% for item in order.items.all %}
+                    <li>{{ item.product.name }} x{{ item.quantity }} – ${{ item.price }} each</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>You have no orders yet.</p>
+{% endif %}
+<a href="{% url 'customer_panel' %}" class="btn">Back to Panel</a>
+{% endblock %}
